@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Regional Expertise | TriSphere Industrial Solutions</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Regional Expertise | TriSphere Solutions</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- We load fonts asynchronously below via WebFontLoader to prevent FOUT -->
@@ -51,18 +52,29 @@
                 <ul class="nav-menu">
                     <li class="nav-item-dropdown">
                         <a href="services.html" class="nav-link nav-link-trigger">
-                            Services
+                            <span data-i18n="nav.services">Services</span>
                             <svg class="nav-chevron" width="8" height="6" viewBox="0 0 8 6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 1L4 4L7 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </a>
                         <div class="nav-dropdown">
-                            <a href="services.html#energy-advisory" class="nav-dropdown-link">Energy &amp; Assets</a>
-                            <a href="services.html#commodities-supply-chain" class="nav-dropdown-link">Commodities &amp; Supply Chain</a>
-                            <a href="services.html#investment-diligence" class="nav-dropdown-link">Investment &amp; Due Diligence</a>
+                            <a href="services.html#energy-advisory" class="nav-dropdown-link" data-i18n="nav.energy">Energy &amp; Assets</a>
+                            <a href="services.html#commodities-supply-chain" class="nav-dropdown-link" data-i18n="nav.commodities">Commodities &amp; Supply Chain</a>
+                            <a href="services.html#investment-diligence" class="nav-dropdown-link" data-i18n="nav.investment">Investment &amp; Due Diligence</a>
                         </div>
                     </li>
-                    <li><a href="region.html" class="nav-link">Regions</a></li>
-                    <li><a href="leadership.html" class="nav-link">Leadership</a></li>
-                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="region.html" class="nav-link" data-i18n="nav.regions">Regions</a></li>
+                    <li><a href="leadership.html" class="nav-link" data-i18n="nav.leadership">Leadership</a></li>
+                    <li><a href="contact.html" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+                    <li class="nav-item-dropdown nav-item-lang">
+                        <a href="#" class="nav-link nav-link-trigger" aria-haspopup="true" aria-expanded="false" aria-label="Select language">
+                            <span class="lang-current">EN</span>
+                            <svg class="nav-chevron" width="8" height="6" viewBox="0 0 8 6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 1L4 4L7 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </a>
+                        <div class="nav-dropdown nav-dropdown-lang">
+                            <a href="#" class="nav-dropdown-link" data-lang="en">EN</a>
+                            <a href="#" class="nav-dropdown-link" data-lang="fr">FR</a>
+                            <a href="#" class="nav-dropdown-link" data-lang="ru">RU</a>
+                        </div>
+                    </li>
                 </ul>
                 <div class="hamburger">
                     <span class="bar"></span>
@@ -83,9 +95,9 @@
             <div class="hero-content" style="bottom: 5rem;">
                 <div class="hero-content-inner">
                     <h1 class="hero-headline">
-                        <span class="hero-headline-line hero-headline-bold">Regional Focus</span>
+                        <span class="hero-headline-line hero-headline-bold" data-i18n="region.hero.title">Regional Focus</span>
                     </h1>
-                    <p class="hero-cta" style="color: rgba(255, 255, 255, 0.85); font-size: 1.15rem; max-width: 800px; line-height: 1.6; text-transform: none; font-weight: 300;">
+                    <p class="hero-cta" style="color: rgba(255, 255, 255, 0.85); font-size: 1.15rem; max-width: 800px; line-height: 1.6; text-transform: none; font-weight: 300;" data-i18n="region.hero.desc">
                         Our firm operates a bi-directional corridor between two of the world’s most dynamic industrial markets. We understand the distinct regulatory frameworks and business cultures required to execute cross-border mandates.
                     </p>
                 </div>
@@ -97,26 +109,26 @@
                 
                 <!-- GCC Section -->
                 <div class="region-card fade-in-section">
-                    <h3>The GCC</h3>
+                    <h3 data-i18n="region.gcc.title">The GCC</h3>
                     <div class="tech-line"></div>
-                    <h2>Capital Deployment & Industrial Diversification</h2>
-                    <p>As the Gulf region pivots toward industrial diversification and downstream manufacturing, the demand for raw materials and technical partnerships has intensified. We assist GCC-based entities in securing resource security and identifying external investment opportunities that align with national economic visions.</p>
-                    <p>Our network within the region allows us to navigate local content requirements and government tender processes, ensuring that foreign entities entering the market remain compliant.</p>
+                    <h2 data-i18n="region.gcc.subtitle">Capital Deployment & Industrial Diversification</h2>
+                    <p data-i18n="region.gcc.p1">As the Gulf region pivots toward industrial diversification and downstream manufacturing, the demand for raw materials and technical partnerships has intensified. We assist GCC-based entities in securing resource security and identifying external investment opportunities that align with national economic visions.</p>
+                    <p data-i18n="region.gcc.p2">Our network within the region allows us to navigate local content requirements and government tender processes, ensuring that foreign entities entering the market remain compliant.</p>
                 </div>
 
                 <!-- Africa Section -->
                 <div class="region-card fade-in-section">
-                    <h3>Africa</h3>
+                    <h3 data-i18n="region.africa.title">Africa</h3>
                     <div class="tech-line"></div>
-                    <h2>Resource Development & Market Entry</h2>
-                    <p>Africa remains the primary source for the minerals essential to global industry. However, extracting value requires navigating complex jurisdictions. TriSphere maintains deep networks across key markets in West, East, and Southern Africa.</p>
-                    <p>We assist clients in negotiating mining concessions, understanding local community frameworks, and establishing secure export logistics. We focus on mitigating the specific risks associated with emerging markets, prioritizing legal certainty.</p>
+                    <h2 data-i18n="region.africa.subtitle">Resource Development & Market Entry</h2>
+                    <p data-i18n="region.africa.p1">Africa remains the primary source for the minerals essential to global industry. However, extracting value requires navigating complex jurisdictions. TriSphere maintains deep networks across key markets in West, East, and Southern Africa.</p>
+                    <p data-i18n="region.africa.p2">We assist clients in negotiating mining concessions, understanding local community frameworks, and establishing secure export logistics. We focus on mitigating the specific risks associated with emerging markets, prioritizing legal certainty.</p>
                 </div>
 
             </div>
 
             <div style="margin-top: 6rem; text-align: center;">
-                <a href="leadership.html" class="btn btn-outline">View Leadership Profile</a>
+                <a href="leadership.html" class="btn btn-outline" data-i18n="btn.view_leadership">View Leadership Profile</a>
             </div>
         </div>
     </main>
@@ -125,7 +137,7 @@
     <footer class="footer-hoerbiger">
         <div class="container">
             <div style="display: flex; justify-content: center; align-items: center; gap: 1rem;">
-                <p class="footer-copy" style="margin: 0;">&copy; <span id="year"></span> TriSphere Solutions. All Rights Reserved.</p>
+                <p class="footer-copy" style="margin: 0;">&copy; <span id="year"></span> TriSphere Solutions. <span data-i18n="footer.copy">All Rights Reserved.</span></p>
                 <a href="https://www.linkedin.com/in/arahim-amouri-mba-phd-39a8b628/" target="_blank" class="footer-linkedin" aria-label="LinkedIn Profile">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                         <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
@@ -135,6 +147,7 @@
         </div>
     </footer>
 
+    <script src="js/lang.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

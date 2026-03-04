@@ -1,12 +1,11 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
-    // 1. Footer Year Injection
+    // Footer Year Injection
     const yearSpan = document.getElementById('year');
     if (yearSpan) {
         yearSpan.textContent = new Date().getFullYear();
     }
 
-    // 2. Mobile Navigation Toggle (+ menu-open for header center section)
+    // Mobile Navigation Toggle
     const hamburger = document.querySelector('.hamburger');
     const navMenu = document.querySelector('.nav-menu');
     const headerOverlay = document.querySelector('.header-overlay');
@@ -19,18 +18,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 3. Navigation Active State (Robust Fix)
+    // Navigation Active State
     const normalizeToFile = (value) => {
         if (!value) return "";
-        let v = value.trim();
-      
-        // Remove leading ./ or /
-        v = v.replace(/^(\.\/|\/)+/, "");
-      
-        // Strip query/hash
-        v = v.split("?")[0].split("#")[0];
-      
-        // If still empty, treat as index.html
+        let v = value.trim().replace(/^(\.\/|\/)+/, "").split("?")[0].split("#")[0];
         return v || "index.html";
     };
       
@@ -38,7 +29,6 @@ document.addEventListener('DOMContentLoaded', () => {
         window.location.pathname.split("/").pop() || "index.html"
     );
       
-    // Select ALL links in nav menu (including Contact button)
     const menuLinks = document.querySelectorAll(".nav-menu a");
       
     menuLinks.forEach((link) => {
@@ -52,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 4. Scroll Fade-in Animation
+    // Scroll Fade-in Animation
     const observerOptions = {
         root: null,
         rootMargin: '0px',
@@ -64,7 +54,6 @@ document.addEventListener('DOMContentLoaded', () => {
             const el = entry.target;
             const fromLeft = el.classList.contains('fade-in-from-left');
             if (fromLeft) {
-                // Toggle visibility so it reverses when scrolling back up
                 if (entry.isIntersecting) {
                     el.classList.add('is-visible');
                 } else {
@@ -81,9 +70,9 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(section);
     });
 
-    // 5. Header scroll state: switch to white bg + black text almost immediately
+    // Header scroll state
     const headerOverlayEl = document.querySelector('.header-overlay');
-    const SCROLL_THRESHOLD = 15;  // Trigger just before the labels hit the header
+    const SCROLL_THRESHOLD = 15;
     const isHomepage = document.querySelector('.hero-fullscreen') !== null;
 
     if (headerOverlayEl) {
@@ -96,19 +85,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
             };
             window.addEventListener('scroll', updateHeaderScroll, { passive: true });
-            updateHeaderScroll();  // Initial state (e.g. if page loads scrolled)
+            updateHeaderScroll();
         } else {
             // Non-homepage: Header is always in 'scrolled' (solid) state
             headerOverlayEl.classList.add('header-scrolled');
-            // Remove the transition on non-homepages so it doesn't animate on load
             headerOverlayEl.style.transition = 'none';
         }
         
-        // Remove preload class to avoid conflicts
         document.documentElement.classList.remove('preload-header-scrolled');
     }
 
-    // 6. Hero scroll indicator: scroll to next section on click (account for fixed header)
+    // Hero scroll indicator
     const heroScrollBtn = document.querySelector('.hero-scroll-indicator');
     if (heroScrollBtn) {
         heroScrollBtn.addEventListener('click', () => {
@@ -123,21 +110,18 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 7. Video Panel Hover & Crossfade Logic (Hero Background)
+    // Video Panel Hover & Crossfade
     const videoPanels = document.querySelectorAll('.video-panel');
     videoPanels.forEach(panel => {
         const videos = panel.querySelectorAll('video');
         if (videos.length === 0) return;
 
-        // Disable loop and setup ended event
         videos.forEach((v, index) => {
             v.loop = false;
             v.pause();
             
             v.addEventListener('ended', () => {
-                // Only proceed if this video was active
                 if (v.classList.contains('active')) {
-                    // Switch to next video
                     v.classList.remove('active');
                     
                     const nextIndex = (index + 1) % videos.length;
@@ -145,12 +129,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     
                     nextVideo.currentTime = 0;
                     nextVideo.classList.add('active');
-                    
-                    // If we are hovering, play the next video automatically
                     if (panel.matches(':hover')) {
                         const playPromise = nextVideo.play();
                         if (playPromise !== undefined) {
-                             playPromise.catch(e => console.warn("Autoplay prevented:", e));
+                            playPromise.catch(() => {});
                         }
                     }
                 }
@@ -158,25 +140,16 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         panel.addEventListener('mouseenter', () => {
-            // Play the currently active video
             const activeVideo = panel.querySelector('video.active');
             if (activeVideo) {
-                // If the video has ended (and we just re-entered), it might need a kick or check?
-                // If it ended, the 'ended' event should have fired and swapped it.
-                // Unless it ended while we were NOT hovering?
-                // If we were not hovering, 'ended' fires, checks matches(':hover') -> false.
-                // So the next video is active, but paused at 0.
-                // So activeVideo.play() will play the NEW video. Correct.
-                
                 const playPromise = activeVideo.play();
                 if (playPromise !== undefined) {
-                    playPromise.catch(error => { console.warn("Autoplay prevented:", error); });
+                    playPromise.catch(() => {});
                 }
             }
         });
 
         panel.addEventListener('mouseleave', () => {
-            // Pause the active video to save resources and stop progress
             const activeVideo = panel.querySelector('video.active');
             if (activeVideo) {
                 activeVideo.pause();
@@ -184,19 +157,15 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 8. Contact Form Handling
+    // Contact Form Handling
     const contactForm = document.getElementById('contactForm');
     const formStatus = document.getElementById('formStatus');
 
     if (contactForm) {
         contactForm.addEventListener('submit', async function(event) {
             event.preventDefault();
-            
-            // Security: Check Honeypot
             const gotcha = document.getElementById('gotcha');
-            if (gotcha && gotcha.value) {
-                return; // Silent fail for bots
-            }
+            if (gotcha && gotcha.value) return;
 
             const data = new FormData(contactForm);
             const action = contactForm.action;
@@ -225,5 +194,80 @@ document.addEventListener('DOMContentLoaded', () => {
                 formStatus.innerHTML = "<span style='color: #EF4444;'>There was a network error. Please try again later.</span>";
             }
         });
-    } 
+    }
+
+    // Anchor Links for Target Highlighting
+    let highlightOverlay = document.querySelector('.highlight-overlay');
+    if (!highlightOverlay) {
+        highlightOverlay = document.createElement('div');
+        highlightOverlay.className = 'highlight-overlay';
+        document.body.appendChild(highlightOverlay);
+    }
+
+    const clearHighlight = () => {
+        highlightOverlay.classList.remove('active');
+        document.querySelectorAll('.highlight-target').forEach(el => {
+            el.classList.remove('highlight-target');
+        });
+        if (window.location.hash) {
+            history.replaceState(null, null, window.location.pathname + window.location.search);
+        }
+    };
+
+    highlightOverlay.addEventListener('click', clearHighlight);
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') clearHighlight();
+    });
+
+    const highlightTarget = (hash) => {
+        if (!hash || hash === '#') return;
+        
+        try {
+            const targetElement = document.querySelector(hash);
+            if (targetElement && targetElement.classList.contains('service-column-card')) {
+                if (targetElement.classList.contains('fade-in-section')) {
+                    targetElement.classList.add('is-visible');
+                }
+                document.querySelectorAll('.highlight-target').forEach(el => {
+                    if (el !== targetElement) el.classList.remove('highlight-target');
+                });
+                targetElement.classList.add('highlight-target');
+                highlightOverlay.classList.add('active');
+            }
+        } catch (_) {}
+    };
+
+    if (window.location.hash) {
+        setTimeout(() => {
+            highlightTarget(window.location.hash);
+        }, 500);
+    }
+    window.addEventListener('hashchange', () => {
+        highlightTarget(window.location.hash);
+    });
+    document.querySelectorAll('a[href^="#"], a[href*=".html#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href) {
+                const hashIndex = href.indexOf('#');
+                if (hashIndex !== -1) {
+                    const hash = href.substring(hashIndex);
+                    const path = href.substring(0, hashIndex);
+                    const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+                    
+                    if (path === '' || path === currentPath) {
+                        setTimeout(() => {
+                            highlightTarget(hash);
+                        }, 150);
+                    }
+                }
+            }
+        });
+    });
+
+    // Mobile Touch Interactions
+    document.querySelectorAll('.btn-fill, .btn-outline, .video-panel, .service-column-card').forEach(el => {
+        el.addEventListener('touchstart', () => {}, {passive: true});
+    });
+
 });
