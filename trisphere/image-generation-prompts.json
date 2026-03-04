@@ -1,0 +1,34 @@
+{
+  "context": "TriSphere Industrial Solutions — strategic advisory for energy and minerals, bridging GCC and Africa. Services: Energy & Assets, Commodities & Supply Chain, Investment & Due Diligence. Visual style: professional, industrial, editorial; palette black/dark gray with bronze-gold accents, clean borders.",
+  "aspect_ratio": "approximately 1.1 : 1 (slightly taller than square, fits ~608×550px placeholders)",
+  "style_guidance": "Corporate, no text in image, no cartoon or fantasy. Prefer real-world industrial/commercial scenes, subtle lighting, muted tones with optional bronze/gold accent, high-end editorial or annual-report quality.",
+  "prompts": [
+    {
+      "id": "asset-visual-placeholder",
+      "placeholder_label": "[Asset Visual Placeholder]",
+      "section": "Energy Infrastructure & Asset Management",
+      "section_summary": "Acquisition, optimization, divestment of energy assets; oil & gas and transitional power; portfolio audits, lifecycle planning, partnerships, bankability.",
+      "prompt": "Professional photograph of modern energy infrastructure: a blend of conventional and transitional assets. Show a composed scene with industrial power installations—refinery silhouettes or wind turbines and grid infrastructure—at golden hour, muted tones, no people. Clean horizon, subtle haze, editorial corporate style. No text, no logos. Color palette: deep grays, charcoal, soft bronze or amber accent light. High-end annual report aesthetic, 4:3 composition.",
+      "negative_prompt": "cartoon, illustration, text, logos, people, cluttered, oversaturated, fantasy, childish.",
+      "suggested_dimensions": { "width": 608, "height": 581 }
+    },
+    {
+      "id": "supply-chain-visual-placeholder",
+      "placeholder_label": "[Supply Chain Visual Placeholder]",
+      "section": "Commodities Trading & Supply Chain",
+      "section_summary": "Physical trade of critical minerals and industrial metals; secure supply chains; off-take, logistics, provenance, counterparties.",
+      "prompt": "Professional photograph evoking global commodities and supply chain: shipping containers at a mineral or logistics terminal at dusk, or stacked industrial metal/ore in a warehouse with strong geometric lines. Muted industrial palette—steel grays, concrete, subtle bronze or warm accent. No people in frame, no text or logos. Editorial, corporate report quality. Sense of scale and cross-border flow. 4:3 composition.",
+      "negative_prompt": "cartoon, illustration, text, logos, people in foreground, cluttered, oversaturated, fantasy, retail or consumer packaging.",
+      "suggested_dimensions": { "width": 608, "height": 554 }
+    },
+    {
+      "id": "investment-visual-placeholder",
+      "placeholder_label": "[Investment Visual Placeholder]",
+      "section": "Direct Investment & Due Diligence",
+      "section_summary": "Private capital and institutional funds; pre-investment due diligence; financial and operational evaluation; permitting, execution, milestones.",
+      "prompt": "Professional photograph suggesting institutional investment and due diligence: a modern boardroom or strategy room with empty chairs and a large screen or window overlooking an industrial or infrastructure project; or a clean desk with documents and a tablet, city or industrial skyline through glass. Muted, sophisticated lighting—grays, charcoal, one warm accent. No people visible, no readable text or logos. Corporate, confidential, high-stakes atmosphere. 4:3 composition.",
+      "negative_prompt": "cartoon, illustration, text, logos, faces, cluttered desk, casual, oversaturated, fantasy, retail.",
+      "suggested_dimensions": { "width": 608, "height": 526 }
+    }
+  ]
+}
