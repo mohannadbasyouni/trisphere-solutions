@@ -1009,6 +1009,15 @@ html.preload-header-scrolled .home-hoerbiger-style .header-overlay .bar { backgr
 @media (max-width: 768px) {
     .hero-content { padding: 0 1.5rem 2rem 1.5rem; }
     .hero-headline { font-size: clamp(1.5rem, 5vw, 2.15rem); }
+    
+    /* Ensure subpage hero headline isn't too close to header on mobile */
+    .subpage-hero .hero-content {
+        bottom: 2.5rem !important;
+    }
+    .subpage-hero .hero-cta {
+        font-size: 1rem !important;
+        line-height: 1.4;
+    }
 }
 
 /* Focus cards: 3-column image + title + link */
