@@ -200,7 +200,8 @@ img {
     flex-direction: column;
     border: 1px solid var(--color-border);
     background: var(--color-white);
-    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s ease, border-color 0.5s ease; /* Ensure smooth transition on hover and un-highlight */
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s ease, border-color 0.5s ease;
+    /* Ensure smooth transition on hover and un-highlight */
     height: 100%;
     position: relative;
     z-index: 1;
@@ -271,22 +272,52 @@ img {
     padding-top: 2.5rem;
     padding-bottom: 2.5rem;
 }
+
 .page-services .services-horizontal-grid {
     gap: 1.25rem;
     margin-bottom: 2rem;
 }
+
 .page-services .service-card-content {
     padding: 1.25rem 1.5rem;
 }
+
 .page-services .service-card-content .tech-line {
     margin-bottom: 1rem;
 }
+
 .page-services .service-card-content ul {
     margin-bottom: 1rem !important;
 }
+
 .page-services .services-cta {
     margin-top: 2.5rem;
     text-align: center;
+}
+
+/* Region page: tighter vertical spacing */
+.region-page .container.section-padding {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+}
+
+.region-page .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+}
+
+.region-page .region-card {
+    padding: 2rem;
+}
+
+.region-page .region-cta-wrap {
+    margin-top: 3rem;
+}
+
+/* Leadership page: tighter vertical spacing */
+.leadership-page .section-padding {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
 }
 
 /* Technical Line Separator */
@@ -325,12 +356,14 @@ img {
     box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6) !important;
     border-color: var(--color-mineral) !important;
     background: var(--color-white) !important;
-    animation: none !important; /* override old animation */
+    animation: none !important;
+    /* override old animation */
 }
 
 @media (max-width: 768px) {
     .service-column-card.highlight-target {
-        transform: scale(1.02) !important; /* less scale on mobile to avoid horizontal overflow */
+        transform: scale(1.02) !important;
+        /* less scale on mobile to avoid horizontal overflow */
     }
 }
 
@@ -760,6 +793,10 @@ footer {
         gap: 2rem;
     }
 
+    .region-page .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
     .nav-menu {
         position: fixed;
         left: -100%;
@@ -837,7 +874,8 @@ footer {
     top: 0;
     left: 0;
     right: 0;
-    z-index: 9999; /* Max z-index to stay above everything */
+    z-index: 9999;
+    /* Max z-index to stay above everything */
     height: 127px;
     min-height: 127px;
     background-color: transparent;
@@ -1093,7 +1131,7 @@ html.preload-header-scrolled .home-hoerbiger-style .header-overlay .bar {
     transform: translateX(-50%);
     color: rgba(255, 255, 255, 0.6);
     font-family: var(--font-heading);
-    font-size: 0.85rem;
+    font-size: 1.35rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.15em;
@@ -1273,35 +1311,42 @@ html.preload-header-scrolled .home-hoerbiger-style .header-overlay .bar {
 
 /* Mission section container adjusting */
 .mission-section-container {
-    padding-top: 3rem !important; /* Move the headline a little lower */
-    padding-bottom: 0 !important; /* reduce gap to the body text below */
-    margin-top: 0; 
+    padding-top: 3rem !important;
+    /* Move the headline a little lower */
+    padding-bottom: 0 !important;
+    /* reduce gap to the body text below */
+    margin-top: 0;
 }
 
 /* Mission headline: light weight, uppercase */
 .mission-headline {
     font-family: var(--font-body);
     /* Inter has 300 loaded for thin “font-sans-light” look */
-    font-size: clamp(2rem, 3.5vw, 4rem); /* Increased font size */
+    font-size: clamp(2rem, 3.5vw, 4rem);
+    /* Increased font size */
     font-weight: 300;
     text-transform: uppercase;
     letter-spacing: 0.02em;
     color: var(--color-petrol);
     margin-bottom: 0;
     font-style: italic;
-    padding-left: 0rem; /* Reset padding to move it back to the left */
-    line-height: 1.1; /* Tighter line height to make it shorter vertically */
+    padding-left: 0rem;
+    /* Reset padding to move it back to the left */
+    line-height: 1.1;
+    /* Tighter line height to make it shorter vertically */
 }
 
 @media (min-width: 768px) {
     .mission-headline {
-        padding-left: 1rem; /* push just slightly to the right on larger screens */
+        padding-left: 1rem;
+        /* push just slightly to the right on larger screens */
     }
 }
 
 @media (min-width: 1024px) {
     .mission-headline {
-        padding-left: 3%; /* relative offset for wider screens, much smaller than before */
+        padding-left: 3%;
+        /* relative offset for wider screens, much smaller than before */
     }
 }
 
@@ -1312,9 +1357,9 @@ html.preload-header-scrolled .home-hoerbiger-style .header-overlay .bar {
     margin-left: auto;
     margin-right: auto;
     text-align: left;
-    padding-top: 3rem; /* Add top padding to push it down */
-    padding-bottom: var(--spacing-sm);
-    margin-top: 2rem; /* Give it positive margin to push it down further from headline */
+    padding-top: 0.75rem;
+    padding-bottom: 0.5rem;
+    margin-top: 0.5rem;
 }
 
 .mission-body .mission-label {
@@ -1333,6 +1378,89 @@ html.preload-header-scrolled .home-hoerbiger-style .header-overlay .bar {
     color: var(--color-steel);
     max-width: 100%;
     margin-bottom: 0;
+}
+
+/* Mini Services: compact preview */
+.mini-services-section {
+    padding-top: 0.75rem;
+    padding-bottom: var(--spacing-md);
+}
+
+.mini-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+}
+
+.mini-service-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.mini-service-card:hover {
+    border-color: var(--color-petrol-light);
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.mini-service-card:hover .mini-service-link {
+    color: var(--color-mineral);
+}
+
+.mini-service-image {
+    width: 100%;
+    aspect-ratio: 16/10;
+    overflow: hidden;
+}
+
+.mini-service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.mini-service-card:hover .mini-service-image img {
+    transform: scale(1.05);
+}
+
+.mini-service-content {
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.mini-service-content h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--color-petrol);
+}
+
+.mini-service-link {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-steel);
+    transition: color 0.3s ease;
+}
+
+@media (max-width: 1024px) {
+    .mini-services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .mini-services-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 /* Hero responsive: reduce padding on small viewports */
@@ -1458,6 +1586,33 @@ html.preload-header-scrolled .home-hoerbiger-style .header-overlay .bar {
         grid-template-columns: 1fr;
         gap: 2rem;
     }
+}
+
+/* Home page: reduce section padding for tighter layout */
+.home-hoerbiger-style .business-areas-section {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.home-hoerbiger-style .leadership-home-section {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.home-hoerbiger-style .leadership-home-split {
+    padding: 1rem 0;
+}
+
+.home-hoerbiger-style .business-areas-section .section-label {
+    margin-bottom: 1.25rem;
+}
+
+.home-hoerbiger-style .business-areas-grid {
+    gap: 1.5rem;
+}
+
+.home-hoerbiger-style .business-area-card {
+    padding: 1.5rem;
 }
 
 /* Business areas: under logo strip, cohesive with page */

@@ -104,7 +104,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (next) {
                 const header = document.querySelector('.header-overlay');
                 const headerHeight = header ? header.getBoundingClientRect().height : 0;
-                const top = next.getBoundingClientRect().top + window.scrollY - headerHeight;
+                const scrollOffset = 50; /* scroll a little further past the next section */
+                const top = next.getBoundingClientRect().top + window.scrollY - headerHeight + scrollOffset;
                 window.scrollTo({ top, behavior: 'smooth' });
             }
         });
@@ -164,8 +165,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (contactForm) {
         contactForm.addEventListener('submit', async function(event) {
             event.preventDefault();
-            const gotcha = document.getElementById('gotcha');
-            if (gotcha && gotcha.value) return;
+            const botcheck = document.getElementById('botcheck');
+            if (botcheck && botcheck.checked) return;
 
             const data = new FormData(contactForm);
             const action = contactForm.action;
@@ -185,9 +186,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     formStatus.innerHTML = "<span style='color: #10B981;'>Inquiry submitted successfully. We will be in touch shortly.</span>";
                     contactForm.reset();
                 } else {
-                    const jsonData = await response.json();
+                    const jsonData = await response.json().catch(() => ({}));
                     let errorMsg = "Submission failed.";
-                    if(jsonData.errors) errorMsg = jsonData.errors.map(error => error.message).join(", ");
+                    if (jsonData.body?.message) errorMsg = jsonData.body.message;
+                    else if (jsonData.message) errorMsg = jsonData.message;
+                    else if (jsonData.errors) errorMsg = jsonData.errors.map(e => e.message).join(", ");
                     formStatus.innerHTML = `<span style='color: #EF4444;'>${errorMsg}</span>`;
                 }
             } catch (error) {
