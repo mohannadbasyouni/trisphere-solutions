@@ -117,6 +117,24 @@ document.addEventListener('DOMContentLoaded', () => {
         const videos = panel.querySelectorAll('video');
         if (videos.length === 0) return;
 
+        const activeVideo = panel.querySelector('video.active') || videos[0];
+
+        const loadDeferredVideos = () => {
+            videos.forEach(v => {
+                const src = v.getAttribute('data-src');
+                if (src) {
+                    v.setAttribute('src', src);
+                    v.removeAttribute('data-src');
+                }
+            });
+        };
+
+        const revealVideoAndPlay = () => {
+            panel.classList.add('is-video-ready');
+            const playPromise = activeVideo.play();
+            if (playPromise !== undefined) playPromise.catch(() => {});
+        };
+
         videos.forEach((v, index) => {
             v.loop = false;
             v.pause();
@@ -141,19 +159,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         panel.addEventListener('mouseenter', () => {
-            const activeVideo = panel.querySelector('video.active');
-            if (activeVideo) {
-                const playPromise = activeVideo.play();
-                if (playPromise !== undefined) {
-                    playPromise.catch(() => {});
-                }
+            loadDeferredVideos();
+            if (activeVideo.readyState >= 3) {
+                revealVideoAndPlay();
+            } else {
+                const onReady = () => {
+                    if (panel.matches(':hover')) revealVideoAndPlay();
+                    activeVideo.removeEventListener('canplaythrough', onReady);
+                    activeVideo.removeEventListener('canplay', onReady);
+                };
+                activeVideo.addEventListener('canplaythrough', onReady);
+                activeVideo.addEventListener('canplay', onReady);
             }
         });
 
         panel.addEventListener('mouseleave', () => {
-            const activeVideo = panel.querySelector('video.active');
-            if (activeVideo) {
-                activeVideo.pause();
+            const activeVid = panel.querySelector('video.active');
+            if (activeVid) {
+                activeVid.pause();
             }
         });
     });
